@@ -4,6 +4,8 @@ Where to look for inspiration, components, motion and assets. Notes were read fr
 
 "User's note" lines are the user's own words about a site. Treat them as preferences.
 
+This file says what each site is and how to get things from it. For what is actually on each site, by component name, and for which sites ship agent skills or MCP servers, read `catalog.md`.
+
 ## Contents
 
 - [Site map](#site-map) - every site in one table
@@ -26,14 +28,14 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 | Mobbin | mobbin.com | Screens and flows library | Real product UI patterns, onboarding and checkout flows | Browse; MCP on paid plans | Freemium, account needed | C |
 | getdesign.md | getdesign.md | DESIGN.md catalog | "Make it feel like X"; anchoring palette and type | `/<brand>/design-md` | Free to browse; paid tiers | U |
 | 21st.dev | 21st.dev | Component registry | Sections, blocks, themes, shaders, gradients | 21st MCP, shadcn CLI | Freemium, 2 free copies a day | U |
-| React Bits | reactbits.dev | Animated component library | Backgrounds, text effects, micro-interactions | `npx shadcn@latest add @react-bits/...` | Free; Pro tier | U |
-| amicro | amicro.dev | Components, transitions | Not read yet | Not read yet | Not read yet | U |
-| Watermelon UI | ui.watermelon.sh | Component platform | Blocks, dashboards, templates | Per-component page; MCP | Free | U |
+| React Bits | reactbits.dev | Animated component library | Backgrounds (67), text effects, micro-interactions; 221 free | `npx shadcn@latest add @react-bits/...` | Free; Pro tier | U |
+| amicro | amicro.dev | Micro-interaction library | Icon buttons, morphing, about 110 loaders, card spreads, mono charts | `npx shadcn@latest add @amicro/...` | Free, MIT | U |
+| Watermelon UI | ui.watermelon.sh | Component platform | Blocks, dashboards, templates, 130+ animated components | Per-component page; MCP; JSON API | Free, MIT | U |
 | Vengeance UI | vengenceui.com | Animated component library | Hover effects, tooltips, scroll layouts | `npx shadcn@latest add @vengeanceui/...` | Open source | U |
 | Animate UI | animate-ui.com | Animated primitives | Animated shadcn-style tabs, accordion, switch, icons | `npx @animate-ui/cli@latest ...` | Open source | U |
 | UI Lora | uilora.com | Animated component library | Web and React Native animated components | `npx uilora@latest add ...` | Freemium, sign-in for code | U |
 | shadcn/ui | ui.shadcn.com | Component foundation | The base components, blocks and charts everything else builds on | `shadcn` CLI | Free | C |
-| Magic UI | magicui.design | Animated component library | Text animations, special effects, backgrounds, device mocks | Component docs pages | Free; paid templates | C |
+| Magic UI | magicui.design | Animated component library | Text animations, special effects, backgrounds, device mocks | `pnpm dlx shadcn@latest add @magicui/...` | Free; paid templates | C |
 | Aceternity UI | ui.aceternity.com | Animated components and blocks | Backgrounds, cards, hero sections, interactions | `npx shadcn@latest add @aceternity/...` | Free; Pro one-time | C |
 | Motion | motion.dev | Animation library | Layout, gesture, scroll and spring animation in React, Vue, JS | `npm install motion` | Free; Motion+ paid | U |
 | Motion AI Kit | motion.dev/ai-kit | Agent kit for Motion | Teaching the coding agent to write good Motion code | `npx motion-ai` | Free core; Motion+ extras | U |
@@ -117,21 +119,29 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 - **Stack:** React, in four variants: JavaScript or TypeScript, plain CSS or Tailwind.
 - **Go to:** `/get-started/index` (browse all), `/c/text-animations`, `/c/animations`, `/c/components`, `/c/backgrounds`, `/c/micro`, `/get-started/installation`.
 - **Get it:** `npx shadcn@latest add @react-bits/SplitText-TS-TW` (component name, then `JS`/`TS`, then `CSS`/`TW`), or copy from the component's Code tab.
-- **Cost:** free. A separate Pro tier lives at `/pro`.
+- **Cost:** free. A separate Pro tier lives at `/pro` (blocks, app UI, templates and a paid Agent Kit).
+- **Licence:** MIT with a Commons Clause: fine inside a site or product, not for reselling the components themselves.
+- **Mind:** components carry their own look (fixed sizes, radii, gradients). See "Fitting notes" in `catalog.md` before dropping one into a branded page.
 - **User's note:** everything, goated. Check here early for anything animated.
 
 ### amicro - https://amicro.dev/
-- **What:** not read on 2026-12-11 (the site rate-limited two requests). Open it in the browser and fill this entry in on the first visit.
+- **What:** 170+ free copy-paste React components for micro-interactions, transitions and motion ("Small motion. Big difference."). Open source, backed by the Vercel OSS program.
+- **On it:** Buttons, Morphing, Card Spreads, 3D Carousels, Loaders, Mono Charts, Animations, 3D, Text Animations.
+- **Stack:** React, Motion, Tailwind.
+- **Go to:** one page per category: `/buttons`, `/morphing`, `/cards`, `/carousels`, `/loaders`, `/mono-charts`, `/animations`, `/3d`, `/text-animations`; `/cli`, `/skills`. Plain fetches get rate-limited (HTTP 429), so open it in the browser.
+- **Get it:** `npx shadcn@latest add @amicro/download-button` after adding the registry to `components.json` (`"@amicro": "https://amicro.vercel.app/r/{name}.json"`), or `npx shadcn@latest add https://amicro.vercel.app/r/download-button.json`. Copy-paste also works.
+- **Skills:** `npx skills add Subhan-code/Amicro--Micro-transitions-`. Its design-system add-on is written for work inside the amicro repository and carries amicro's own palette, so it is not installed here.
+- **Cost:** free, MIT.
 - **User's note:** components, transitions.
 
 ### Watermelon UI - https://ui.watermelon.sh/
 - **What:** open-source React UI platform: animated components, copy-paste blocks, dashboards and templates. Repo: `github.com/WatermelonCorp/watermelon-platform`.
 - **Go to:** `/animated-components`, `/blocks`, `/dashboards`, `/templates`, `/developers`, `/llms.txt`.
-- **Get it:** install command is on each component's page (not shown on the home page). An MCP server exists at `mcp.watermelon.sh`.
-- **Cost:** free to browse and use; licence name not stated.
+- **Get it:** install command is on each component's page (not shown on the home page). MCP: `claude mcp add --transport http watermelon https://mcp.watermelon.sh/mcp`, no key needed (ask before adding it). Read-only JSON catalog at `/api/catalog/entries?kind=blocks`.
+- **Cost:** free, MIT, no sign-up. Its `llms.txt` says 800+ source-backed examples.
 
 ### Vengeance UI - https://www.vengenceui.com/
-- **What:** animated React component library focused on hover effects, animated tooltips and scroll-driven layouts for marketing sites. About 46 components in 9 families, plus blocks.
+- **What:** animated React component library focused on hover effects, animated tooltips and scroll-driven layouts for marketing sites. 81 components in 9 families when last read, plus blocks.
 - **Stack:** React and Next.js, shadcn registry.
 - **Go to:** `/components`, `/blocks`, `/showcase`, `/docs`, `/docs/cli`, `/docs/install-nextjs`.
 - **Get it:** `npx shadcn@latest add @vengeanceui/[component]`. Note the spelling: the domain is `vengenceui`, the registry is `@vengeanceui`.
@@ -142,7 +152,7 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 - **What:** animated primitives for React: drop-in animated versions of shadcn/ui components, built on Radix UI, Base UI and React Aria. A Vue version is at `/vue`.
 - **On it:** primitives (Switch, Tabs, Accordion, Checkbox, Radio Group, Toast, Progress, Sliding Number and more), animated icons.
 - **Go to:** `/docs`, `/docs/primitives`, `/docs/icons`, `/docs/cli`, `/docs/skills`.
-- **Get it:** `npx @animate-ui/cli@latest animate all`. It also ships its own agent skill: `npx skills add imskyleen/animate-ui` (ask the user before installing a new skill).
+- **Get it:** `npx @animate-ui/cli@latest animate all`. Its agent skill (`npx skills add imskyleen/animate-ui`) is installed as `animate-ui`: load it when animating shadcn, Radix or Base UI components, since it knows when to run the CLI and when to swap an import.
 - **Cost:** source is on GitHub; licence name not stated.
 - **User's note:** new, not tested yet, looks good.
 
@@ -150,12 +160,12 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 - **What:** copy-paste animated component library for Next.js (web) and React Native with Expo (mobile).
 - **Stack:** React, TypeScript, Tailwind, Framer Motion on web; React Native, Expo, Reanimated on mobile.
 - **Go to:** `/get-started/web/components`, `/get-started/web/getting-started`, `/get-started/mobile/components`, `/showcase`.
-- **Get it:** `npx uilora@latest add <component>` (for example `interstellar-fluid-hero`). An MCP server is documented at `/get-started/web/mcp`.
+- **Get it:** `npx uilora@latest add <component>` (for example `interstellar-fluid-hero`). The MCP page at `/get-started/web/mcp` now sits behind the sign-in. The site says 550+ components.
 - **Cost:** freemium. A large free set, usable commercially; full code needs a free sign-in. Backgrounds and Visuals are Pro (one-time purchase). The sign-in is the user's to do.
 
 ### shadcn/ui - https://ui.shadcn.com/
 - **What:** the foundation most libraries here build on: composable, accessible components you copy into the project and own.
-- **On it:** Components (about 60), Blocks, Charts, a Directory of third-party registries, and Create (a visual preset builder).
+- **On it:** Components (66), AI Elements (21 chat and agent UI parts), Blocks, Charts, a Directory of third-party registries, and Create (a visual preset builder).
 - **Stack:** React with Next.js, Vite, TanStack Start, React Router, Astro, Laravel.
 - **Go to:** `/docs/components`, `/blocks`, `/charts/area`, `/docs/directory`, `/docs/cli`, `/create`, `/llms.txt`.
 - **Get it:** `pnpm dlx shadcn@latest init -t [framework]` for a new project; the `shadcn` CLI adds components after that (see `/docs/cli`). Load the `shadcn-ui` skill for the details.
@@ -167,7 +177,7 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 - **On it:** Text Animations, Special Effects, Backgrounds, Buttons, Device Mocks.
 - **Stack:** React, TypeScript, Tailwind, Motion.
 - **Go to:** `/components`, `/docs/components/<name>` (for example `/docs/components/animated-beam`), `/docs/installation`, `/docs/mcp`.
-- **Get it:** the install command is on each component's docs page (not read on 2026-12-11; check `/docs/installation`).
+- **Get it:** `pnpm dlx shadcn@latest add @magicui/<name>` (for example `@magicui/marquee`). MCP: `pnpm dlx @magicuidesign/cli@latest install <client>` (ask first).
 - **Cost:** components are free and open source. Templates at `pro.magicui.design` are paid.
 - **Source:** added by Claude.
 
@@ -206,6 +216,7 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 ### GSAP - https://gsap.com/
 - **What:** JavaScript animation library with plugins for scroll, SVG, UI interactions and text. Framework-agnostic; React via `useGSAP()`.
 - **Use for:** scroll choreography (pinning, scrubbing, stacking), complex sequenced timelines, text splitting, Flip layout transitions.
+- **Skills:** the official `gsap-*` skills (core, timeline, scrolltrigger, plugins, react, frameworks, performance, utils) are installed. Load the ones the task needs before writing GSAP code.
 - **Go to:** `/docs/v3/Installation`, `/docs/v3/Plugins/ScrollTrigger`, `/docs/v3/Plugins/SplitText`, `/docs/v3/Plugins/Flip`, `/resources/React`, `/cheatsheet`, `/showcase/`.
 - **Get it:** `npm install gsap`; register plugins with `gsap.registerPlugin(...)`.
 - **Cost:** free for everyone, including the plugins (the site credits Webflow's support).
@@ -215,7 +226,7 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 - **What:** a WebGPU library designed for agents, with one API across browser canvases, headless Node.js and serverless. Repo: `github.com/vercel-labs/vgpu`.
 - **Use for:** shader and GPU graphics work: backgrounds, generative visuals, effects that need real GPU rendering.
 - **Go to:** `/docs`, `/docs/get-started`, `/docs/cli`, `/examples`, `/llms.txt`, `/llms-full.txt`.
-- **Get it:** `pnpm add vgpu`; `npx vgpu examples` to discover and copy examples.
+- **Get it:** `pnpm add vgpu`; `npx vgpu examples` to discover and copy examples (40 on the site). MCP for agents: `npx vgpu mcp --project-from-cwd` (ask first).
 - **Cost:** open source; licence name not stated.
 - **Mind:** WebGPU support varies by browser. Plan a fallback for anything user-facing.
 
@@ -231,7 +242,7 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 
 ### Craftwork - https://craftwork.design/
 - **What:** design asset marketplace by independent designers: illustrations, UI/UX kits, Figma, Framer and Webflow templates, coded templates, 3D assets, mockups, fonts, icons.
-- **Go to:** `/catalog`, `/catalog/coded-templates`, `/catalog/ui-kits`, `/catalog/figma`, `/catalog/icons`, `/catalog/freebies`.
+- **Go to:** `/catalog`, `/catalog/coded-templates`, `/catalog/figma`, `/catalog/framer`, `/catalog/webflow`, `/catalog/icons`, `/catalog/illustrations`, `/catalog/fonts`, `/catalog/mockups`.
 - **Cost:** paid, with a Freebies section. Full access is a plan at `/pricing`.
 - **Take:** start in Freebies. Flag paid packs to the user.
 - **User's note:** for skills, components, etc. Not tested yet.
@@ -250,4 +261,4 @@ Listed by the user, but as read on 2026-12-11 they are not places to find web co
 
 ## Adding a site
 
-When the user mentions a new site, visit it and add it in two places: a row in the Site map table, and an entry under the right heading with the same fields as the others (what it is, what is on it, stack, the paths to go to, how to get things with the install command quoted exactly as the site shows it, cost and licence, and the user's own note if they gave one). Add it to "Pick by need" if it earns a place. Write only what the site itself says; mark anything unverified as not read.
+When the user mentions a new site, visit it and add it in three places: its component names in `catalog.md` (with a row in "Find by need" where it earns one), and here in two places: a row in the Site map table, and an entry under the right heading with the same fields as the others (what it is, what is on it, stack, the paths to go to, how to get things with the install command quoted exactly as the site shows it, cost and licence, and the user's own note if they gave one). Add it to "Pick by need" if it earns a place. Write only what the site itself says; mark anything unverified as not read.

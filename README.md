@@ -15,6 +15,7 @@ skills/design-conductor/
 ├── SKILL.md                    the flow, the intake, the full skill inventory
 └── references/
     ├── sites.md                every reference site: what it is for, how to get things from it
+    ├── catalog.md              what is on each site by component name, a find-by-need table, fitting notes, site skills and MCP servers
     ├── techniques.md           glass, scroll and parallax, GSAP, WebGL and 3D, optimistic UI, performance, trends
     └── findability.md          SEO, AEO and GEO for public pages
 ```

@@ -33,6 +33,7 @@ Read these when the step calls for them, not up front.
 | File | Read when |
 |---|---|
 | `references/sites.md` | Before scouting (step 4). Every reference site, what it is good for, how to get things from it |
+| `references/catalog.md` | Before scouting and when picking components. What is on each site by component name, a find-by-need table across all libraries, notes from fitting components into real projects, and which sites ship agent skills or MCP servers |
 | `references/techniques.md` | The design calls for real glass, parallax or scroll animation, GSAP, Motion, WebGL or WebGPU, Blender-made 3D models, or optimistic UI; when choosing an animation tool; for the performance budget, modern CSS, good practices and current trends |
 | `references/findability.md` | A public page needs to be found in search or AI answers (step 9) |
 
@@ -130,6 +131,8 @@ How to read the inventory below:
 | Skill | Members | Load when |
 |---|---|---|
 | `motion-design` | | Animation principles, choreography, easing, timing |
+| `gsap-*` | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-performance`, `gsap-utils` | Writing GSAP code. Official GSAP skills; load the members the task touches. They recommend GSAP by default, so choose the tool from `techniques.md` first |
+| `animate-ui` | | Animating shadcn, Radix, Base UI or React Aria components, or a custom component in the same motion language; reviewing existing motion |
 | `transitions-*` | `transitions-dev`, `transitions-polish` | Implementing specific transitions (modals, tabs, toasts, loaders), then tuning them |
 | `references/techniques.md` | bundled with this skill | Choosing between CSS, Motion, GSAP and WebGL; parallax, scroll-driven animation, glass, 3D |
 
@@ -175,6 +178,8 @@ The reference sites are in `references/sites.md`: a table of every site, a pick-
 **How to scout well.**
 
 - Scout for a specific need ("hero with a 3D object", "pricing table", "page transition"), not "good stuff". Write down the needs first; three to six is typical.
+- Start from `references/catalog.md`. Its find-by-need table names the candidates across every library, so the browser is for looking at the two or three that fit, not for discovering what exists. Draw from several libraries, not only the one used last time.
+- When a need is not in the catalog, or a slug has moved, browse the site and then add what you found to the catalog.
 - Go to the category page for that need on two or three relevant sites. Do not tour every site for every need.
 - For each candidate, open its own page and capture: the direct URL, what it looks like and does, the stack it needs, and how to get it (install command, copy, or download). A home-page link is useless to the user.
 - Take screenshots of strong candidates when the harness can show them. A picture settles in seconds what a paragraph cannot.
@@ -186,7 +191,7 @@ The reference sites are in `references/sites.md`: a table of every site, a pick-
 - Component libraries are for code. Follow each one's licence, and flag anything that is paid, pro-tier, or licence-unclear instead of quietly using it.
 - Never sign in, start a trial, or buy anything on the user's behalf. If something good sits behind a login or paywall, show it to the user and let them decide.
 - Some sources meter usage (21st.dev limits free code copies per day). Browse freely, but pull code only for pieces the user picked.
-- Several sites offer their own agent kits, skills or MCP servers (Motion AI Kit, Animate UI, HorizonX and others). Mention them when relevant, and ask before installing one, since it changes the user's setup.
+- Several sites offer their own agent kits, skills or MCP servers. The table in `references/catalog.md` lists them and says which are already installed (the GSAP and Animate UI skills are). Mention the others when relevant, read a skill's files before installing it, and ask first unless the user has already said to add it, since it changes their setup.
 
 If a site has changed, moved, or the notes in `references/sites.md` turn out wrong, fix the file. When the user mentions a new site, add it there the same way.
 
@@ -244,6 +249,7 @@ Then build it properly:
 - When the design uses real glass, parallax or scroll-driven animation, GSAP, WebGL, 3D models, or optimistic UI, read the matching section of `references/techniques.md` first. Each of those has a cheap way to do it badly and a specific way to do it well, and the file also carries the performance budget that showpiece work has to stay inside.
 - Treat the trends listed there as context, not instructions. Use one when it serves the brief and the user's stated feel, and say so when a trend they asked for is already being called overused.
 - Keep a short note of what came from where (component, source link, licence) in the handoff, so the user can trace it later.
+- Try a borrowed component in place and look at it before keeping it. Library components carry their own sizes, radii and colours; `references/catalog.md` has fitting notes. When one teaches you something (a prop that matters, a dependency it drags in, a place it does not work), add a line there.
 
 ## 9. Findability (SEO, GEO, AEO)
 
