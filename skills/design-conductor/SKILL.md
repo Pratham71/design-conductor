@@ -34,6 +34,7 @@ Read these when the step calls for them, not up front.
 |---|---|
 | `references/sites.md` | Before scouting (step 4). Every reference site, what it is good for, how to get things from it |
 | `references/catalog.md` | Before scouting and when picking components. What is on each site by component name, a find-by-need table across all libraries, notes from fitting components into real projects, and which sites ship agent skills or MCP servers |
+| `references/credits.md` | Writing a handoff, a README or any summary that names the skills used. Who made each skill this one routes to, its source and its licence |
 | `references/techniques.md` | The design calls for real glass, parallax or scroll animation, GSAP, Motion, WebGL or WebGPU, Blender-made 3D models, or optimistic UI; when choosing an animation tool; for the performance budget, modern CSS, good practices and current trends |
 | `references/findability.md` | A public page needs to be found in search or AI answers (step 9) |
 
@@ -141,7 +142,7 @@ How to read the inventory below:
 | Skill | Members | Load when |
 |---|---|---|
 | `hyperframes*` | `hyperframes` (start here), `hyperframes-core`, `hyperframes-animation`, `hyperframes-keyframes`, `hyperframes-creative`, `hyperframes-media`, `hyperframes-audio`, `hyperframes-registry`, `hyperframes-studio`, `hyperframes-cli`, `media-use`, `figma` †, `remotion-to-hyperframes` † | Any video made as HTML compositions |
-| Video workflows | `website-to-video`, `product-launch-video`, `pr-to-video`, `music-to-video`, `motion-graphics` †, `general-video` † | A video of the site, a launch film, a changelog clip |
+| Video workflows | `website-to-video`, `product-launch-video`, `pr-to-video`, `music-to-video`, `motion-graphics` †, `general-video` †, `faceless-explainer` †, `embedded-captions` †, `talking-head-recut` †, `slideshow` † | A video of the site, a launch film, a changelog clip, an explainer from text, captions or overlay graphics on a talking-head video, a slideshow |
 
 **Data and diagrams**
 
@@ -158,9 +159,14 @@ How to read the inventory below:
 | `brainstorming` | `brainstorming`, `superpowers:brainstorming` | The idea itself is not defined yet |
 | `ask-questions-if-underspecified` | | The brief has a serious gap intake did not close |
 | `enhance-prompt` | | Turning a rough idea into a prompt for a generator (Stitch, 21st AI) |
+| `humanizer` † | | A last pass over page copy and UX text, to strip the phrasing that reads as machine-written |
+| `verification-before-completion` | also `superpowers:verification-before-completion` | Before saying the build is done: run the checks and report what they showed |
+| `systematic-debugging` † | also `superpowers:systematic-debugging` | A layout, hydration or animation bug that does not yield to the first fix |
 | `find-skills` | | A need nothing above covers |
 | `chrome-mcp-troubleshooting` | | The Chrome extension is not connecting during scouting |
 | `agent-browser` † | | Browser automation in a harness without a built-in browser |
+
+**Credit.** Every skill above is someone else's work. `references/credits.md` names the maker, source and licence of each (GreenSock for the `gsap-*` skills, Paul Bakaus for `impeccable`, Leonxlnx for the taste skills, and so on). When a handoff names the skills that shaped the work, name their makers too.
 
 Two rules of thumb:
 
