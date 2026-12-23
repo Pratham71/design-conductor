@@ -19,14 +19,14 @@ Optional: Python (helper scripts in some routed skills), ffmpeg (video and audio
 As a skill:
 
 ```
-npx skills add Pratham71/AI_related-stuff --skill design-conductor -g
+npx skills add Pratham71/design-conductor --skill design-conductor -g
 ```
 
 Or as a plugin, inside Claude Code:
 
 ```
-/plugin marketplace add Pratham71/AI_related-stuff
-/plugin install design-conductor
+/plugin marketplace add Pratham71/design-conductor
+/plugin install design-conductor@design-conductor
 ```
 
 Then start a new session and run setup. As a skill it is `/design-conductor setup`; as a plugin, `/design-conductor:setup`.

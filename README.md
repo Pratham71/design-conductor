@@ -1,6 +1,6 @@
-# AI_related-stuff
+# design-conductor
 
-Skills and related tooling for AI coding agents.
+A Claude Code skill and plugin that runs frontend design work from brief to finish checks.
 
 ## Skills
 
@@ -13,14 +13,14 @@ Skills and related tooling for AI coding agents.
 As a skill, with the `skills` CLI:
 
 ```
-npx skills add Pratham71/AI_related-stuff --skill design-conductor -g
+npx skills add Pratham71/design-conductor --skill design-conductor -g
 ```
 
 As a Claude Code plugin:
 
 ```
-/plugin marketplace add Pratham71/AI_related-stuff
-/plugin install design-conductor
+/plugin marketplace add Pratham71/design-conductor
+/plugin install design-conductor@design-conductor
 ```
 
 Or by hand: copy `skills/design-conductor/` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (shared across agents).

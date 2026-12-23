@@ -11,30 +11,58 @@
 // accessibility and best practices 95. Pass --scene to use the lower performance floor.
 
 import { spawn } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 const argv = process.argv.slice(2);
-const url = argv.find((a) => /^https?:/.test(a));
-if (!url) {
+const given = argv.find((a) => /^https?:/i.test(a));
+let target = null;
+try { target = given ? new URL(given) : null; } catch {}
+if (!target || !/^https?:$/.test(target.protocol)) {
   console.error("Usage: node lighthouse.mjs <http url> [--desktop] [--scene] [--json]");
   process.exit(2);
 }
+const url = target.href;
 const dir = mkdtempSync(join(tmpdir(), "dc-lh-"));
 const out = join(dir, "report.json");
+
+// The URL may come from a page or a tool result, so it never goes through a shell:
+// every value below is passed to the child process as its own argument.
 const args = [
-  "--yes", "lighthouse", JSON.stringify(url),
-  "--output=json", `--output-path=${JSON.stringify(out)}`,
+  "--yes", "lighthouse", url,
+  "--output=json", `--output-path=${out}`,
   "--only-categories=performance,accessibility,best-practices,seo",
-  "--quiet", '--chrome-flags="--headless=new"',
+  "--quiet", "--chrome-flags=--headless=new",
 ];
 if (argv.includes("--desktop")) args.push("--preset=desktop");
 
-const child = spawn("npx", args, { shell: true, stdio: ["ignore", "ignore", "pipe"] });
+// On Windows npx is a .cmd file, which cannot be started without a shell, so run npm's
+// npx script with Node directly. Elsewhere npx is a real executable.
+let command = "npx";
+let commandArgs = args;
+if (process.platform === "win32") {
+  const nodeDir = dirname(process.execPath);
+  const cli = [
+    join(nodeDir, "node_modules", "npm", "bin", "npx-cli.js"),
+    process.env.APPDATA ? join(process.env.APPDATA, "npm", "node_modules", "npm", "bin", "npx-cli.js") : null,
+  ].find((p) => p && existsSync(p));
+  if (!cli) {
+    console.error("Could not find npm's npx-cli.js next to Node. Run Lighthouse yourself: npx lighthouse <url> --output=json");
+    rmSync(dir, { recursive: true, force: true });
+    process.exit(2);
+  }
+  command = process.execPath;
+  commandArgs = [cli, ...args];
+}
+
+const child = spawn(command, commandArgs, { shell: false, stdio: ["ignore", "ignore", "pipe"] });
 let stderr = "";
 child.stderr.on("data", (c) => (stderr += c));
-const code = await new Promise((ok) => child.on("exit", ok));
+const code = await new Promise((ok) => {
+  child.on("exit", ok);
+  child.on("error", (error) => { stderr += `Could not start npx: ${error.message}`; ok(-1); });
+});
 
 let lhr;
 try {
