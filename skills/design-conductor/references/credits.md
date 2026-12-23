@@ -18,13 +18,13 @@ Sources were read on 2026-12-11 from the local skills lock file (`~/.agents/.ski
 | `hyperframes` and its family (`hyperframes-core`, `-animation`, `-keyframes`, `-creative`, `-media`, `-audio`, `-registry`, `-studio`, `-cli`), `media-use`, `figma`, `remotion-to-hyperframes`, and the video workflows (`website-to-video`, `product-launch-video`, `pr-to-video`, `music-to-video`, `motion-graphics`, `general-video`, `faceless-explainer`, `embedded-captions`, `talking-head-recut`, `slideshow`) | HeyGen | github.com/heygen-com/hyperframes | Apache-2.0 |
 | `stitch-design`, `stitch-loop`, `design-md`, `react-components`, `enhance-prompt` | Google Labs | github.com/google-labs-code/stitch-skills | Apache-2.0 |
 | `frontend-design` | Anthropic | github.com/anthropics/skills, and the `frontend-design` plugin | Not stated by GitHub |
-| `design:*` (critique, accessibility review, design system, handoff, UX copy, research), `data:*` | Anthropic (plugins) | Claude plugin catalog | Not read |
+| `design:design-critique`, `design:accessibility-review`, `design:design-system`, `design:design-handoff`, `design:ux-copy`, `design:user-research`, `design:research-synthesis` | Anthropic (the Design plugin, version 1.2.0 when read on 2026-12-23) | Claude plugin catalog | No licence file ships with the plugin |
+| `data:*` | Anthropic (the Data plugin) | Claude plugin catalog | Not read |
 | `dataviz` | Anthropic (bundled with Claude Code) | Claude Code | Not read |
 | `21st:*` and the 21st MCP tools | 21st.dev | 21st.dev/mcp | Not read |
 | `shadcn-ui` | Giuseppe Trisciuoglio (developer-kit). This is a community skill, not the official one from shadcn | github.com/giuseppe-trisciuoglio/developer-kit | MIT |
 | `diagram-design` | Cathryn Lavery | github.com/cathrynlavery/diagram-design | MIT |
 | `diagramming-code`, `ask-questions-if-underspecified`, `chrome-mcp-troubleshooting` | Trail of Bits | github.com/trailofbits/skills | CC-BY-SA-4.0 |
-| `graphify` | Graphify Labs | github.com/Graphify-Labs/graphify | Apache-2.0 |
 | `brainstorming`, `verification-before-completion`, `systematic-debugging` and the rest of Superpowers | Jesse Vincent (obra) | github.com/obra/superpowers | MIT |
 | `humanizer` | blader | github.com/blader/humanizer | MIT |
 | `find-skills` | Vercel Labs | github.com/vercel-labs/skills | MIT |

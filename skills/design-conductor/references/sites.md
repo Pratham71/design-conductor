@@ -1,6 +1,6 @@
 # Reference sites
 
-Where to look for inspiration, components, motion and assets. Notes were read from each site's own pages on 2026-12-11; sites change, so trust the live page over this file and update the entry when they differ.
+Where to look for inspiration, components, motion and assets. Notes were read from each site's own pages on 2026-12-11, and ten of them again on 2026-12-23 (see `catalog.md`); sites change, so trust the live page over this file and update the entry when they differ.
 
 "User's note" lines are the user's own words about a site. Treat them as preferences.
 
@@ -43,7 +43,7 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 | GSAP | gsap.com | Animation library | Scroll choreography, pinning, SVG, text splitting | `npm install gsap` | Free | C |
 | vgpu | vgpu.sh | WebGPU library | Shaders and GPU graphics, built for agents | `pnpm add vgpu` | Open source | U |
 | HorizonX | horizonx.so | Premium asset library | UI kits, shaders, textures, 3D models and scenes | Download with membership; MCP | Paid subscription | U |
-| Craftwork | craftwork.design | Asset marketplace | Illustrations, UI kits, templates, icons, fonts | Download or purchase | Paid, with freebies | U |
+| Craftwork | craftwork.design | Components, assets and a skills directory | 1,457 components, illustrations, UI kits, templates, icons, fonts, 3D models, shaders | Copy, download or purchase; MCP | Free items and paid packs | U |
 | ForgeGUI | forgegui.com | Game UI generator | Game-styled UI art only | Web generator | Freemium, sign-up | U |
 | Pixel2Motion | pixel2motion.com | AI motion tool | Logo and chart animation, when it opens | Waitlist | Not stated | U |
 
@@ -226,7 +226,7 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 - **What:** a WebGPU library designed for agents, with one API across browser canvases, headless Node.js and serverless. Repo: `github.com/vercel-labs/vgpu`.
 - **Use for:** shader and GPU graphics work: backgrounds, generative visuals, effects that need real GPU rendering.
 - **Go to:** `/docs`, `/docs/get-started`, `/docs/cli`, `/examples`, `/llms.txt`, `/llms-full.txt`.
-- **Get it:** `pnpm add vgpu`; `npx vgpu examples` to discover and copy examples (40 on the site). MCP for agents: `npx vgpu mcp --project-from-cwd` (ask first).
+- **Get it:** `pnpm add vgpu`; `npx vgpu examples` to discover and copy examples (65 on the site on 2026-12-23). MCP for agents: `npx vgpu mcp --project-from-cwd` (ask first).
 - **Cost:** open source; licence name not stated.
 - **Mind:** WebGPU support varies by browser. Plan a fallback for anything user-facing.
 
@@ -236,15 +236,15 @@ Every site in this file. "Source" says who put it on the list: **U** is the user
 - **What:** premium subscription library of UI kits, components, templates, textures, shaders, mockups, cursors, 3D models and real-time three.js environments, plus in-browser tools that export code.
 - **Go to:** `/explore` (library), `/tools`, `/textures`, `/shaders`, `/mockups`, `/3d-environments`, `/pricing`.
 - **Get it:** downloads are `.fig` or `.zip` and need a membership. Also offers an MCP server (`/mcp`) and a Figma plugin.
-- **Cost:** paid subscription (from about $25 a month when read), commercial licence included. Login required to download.
+- **Cost:** paid subscription, commercial licence included. Login required to download. Prices and discounts change; read `/pricing` on the day instead of quoting one.
 - **Take:** browse freely for inspiration and to find candidates. Anything that needs the membership gets shown to the user, who decides.
 - **User's note:** inspo, components, 3D shapes, etc.
 
 ### Craftwork - https://craftwork.design/
-- **What:** design asset marketplace by independent designers: illustrations, UI/UX kits, Figma, Framer and Webflow templates, coded templates, 3D assets, mockups, fonts, icons.
-- **Go to:** `/catalog`, `/catalog/coded-templates`, `/catalog/figma`, `/catalog/framer`, `/catalog/webflow`, `/catalog/icons`, `/catalog/illustrations`, `/catalog/fonts`, `/catalog/mockups`.
-- **Cost:** paid, with a Freebies section. Full access is a plan at `/pricing`.
-- **Take:** start in Freebies. Flag paid packs to the user.
+- **What:** began as a design asset marketplace by independent designers (illustrations, UI/UX kits, Figma, Framer and Webflow templates, coded templates, mockups, fonts, icons). As read on 2026-12-23 it also has a directory of 1,457 React and HTML components, 3D models, shaders, a directory of 114 design agent skills, and its own MCP server.
+- **Go to:** `/components`, `/skills`, `/3d-models`, `/shaders`, `/inspiration`, `/catalog`, `/catalog/coded-templates`, `/catalog/figma`, `/catalog/framer`, `/catalog/webflow`, `/catalog/icons`, `/catalog/illustrations`, `/catalog/fonts`, `/catalog/mockups`.
+- **Cost:** a mix of free and paid. Free catalog items: `/catalog?filterByPrice=free`. Full access is a plan at `/pricing`; terms at `/license`.
+- **Take:** start with the free filter and the component directory. The components come from several libraries, so check each one's own licence. Flag paid packs to the user. The MCP server (`npx -y @craftwork-design/wizard@latest`) is not installed; ask before running it.
 - **User's note:** for skills, components, etc. Not tested yet.
 
 ## Not web UI sources

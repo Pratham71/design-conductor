@@ -1,0 +1,278 @@
+{
+  "note": "Where each skill the conductor routes to comes from. Read by scripts/doctor.mjs. Keep in step with the inventory in SKILL.md and with references/credits.md.",
+  "core": [
+    "frontend-design",
+    "impeccable",
+    "motion-design"
+  ],
+  "packages": [
+    {
+      "repo": "anthropics/skills",
+      "skills": [
+        "frontend-design"
+      ]
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "skills": [
+        "impeccable"
+      ]
+    },
+    {
+      "repo": "LottieFiles/motion-design-skill",
+      "skills": [
+        "motion-design"
+      ]
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "skills": [
+        "design-taste-frontend",
+        "design-taste-frontend-v1",
+        "gpt-taste",
+        "high-end-visual-design",
+        "minimalist-ui",
+        "redesign-existing-projects",
+        "image-to-code",
+        "imagegen-frontend-web",
+        "imagegen-frontend-mobile",
+        "brandkit"
+      ]
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "skills": [
+        "ui-ux-pro-max",
+        "design",
+        "design-system",
+        "brand",
+        "banner-design",
+        "slides",
+        "ui-styling"
+      ]
+    },
+    {
+      "repo": "greensock/gsap-skills",
+      "skills": [
+        "gsap-core",
+        "gsap-timeline",
+        "gsap-scrolltrigger",
+        "gsap-plugins",
+        "gsap-react",
+        "gsap-frameworks",
+        "gsap-performance",
+        "gsap-utils"
+      ]
+    },
+    {
+      "repo": "imskyleen/animate-ui",
+      "skills": [
+        "animate-ui"
+      ]
+    },
+    {
+      "repo": "Jakubantalik/transitions.dev",
+      "skills": [
+        "transitions-dev",
+        "transitions-polish"
+      ]
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "skills": [
+        "hyperframes",
+        "hyperframes-core",
+        "hyperframes-animation",
+        "hyperframes-keyframes",
+        "hyperframes-creative",
+        "hyperframes-media",
+        "hyperframes-audio",
+        "hyperframes-registry",
+        "hyperframes-studio",
+        "hyperframes-cli",
+        "media-use",
+        "figma",
+        "remotion-to-hyperframes",
+        "website-to-video",
+        "product-launch-video",
+        "pr-to-video",
+        "music-to-video",
+        "motion-graphics",
+        "general-video",
+        "faceless-explainer",
+        "embedded-captions",
+        "talking-head-recut",
+        "slideshow"
+      ]
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "skills": [
+        "stitch-design",
+        "stitch-loop",
+        "design-md",
+        "react-components",
+        "enhance-prompt"
+      ]
+    },
+    {
+      "repo": "giuseppe-trisciuoglio/developer-kit",
+      "skills": [
+        "shadcn-ui"
+      ]
+    },
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "skills": [
+        "diagram-design"
+      ]
+    },
+    {
+      "repo": "trailofbits/skills",
+      "skills": [
+        "diagramming-code",
+        "ask-questions-if-underspecified",
+        "chrome-mcp-troubleshooting"
+      ]
+    },
+    {
+      "repo": "obra/superpowers",
+      "skills": [
+        "brainstorming",
+        "verification-before-completion",
+        "systematic-debugging"
+      ]
+    },
+    {
+      "repo": "blader/humanizer",
+      "skills": [
+        "humanizer"
+      ]
+    },
+    {
+      "repo": "vercel-labs/skills",
+      "skills": [
+        "find-skills"
+      ]
+    },
+    {
+      "repo": "vercel-labs/agent-browser",
+      "skills": [
+        "agent-browser"
+      ]
+    }
+  ],
+  "plugins": {
+    "frontend-design": "the frontend-design plugin from the official Claude plugin marketplace",
+    "superpowers": "the superpowers plugin from the official Claude plugin marketplace",
+    "ui-ux-pro-max": "the ui-ux-pro-max plugin (nextlevelbuilder/ui-ux-pro-max-skill)",
+    "design": "the Design plugin from the Claude plugin catalog",
+    "data": "the Data plugin from the Claude plugin catalog",
+    "21st": "the 21st.dev MCP server (21st.dev/mcp), which serves these skills"
+  },
+  "builtIn": [
+    "dataviz"
+  ],
+  "notSkills": {
+    "impeccable": [
+      "critique",
+      "audit",
+      "polish",
+      "bolder",
+      "quieter",
+      "distill",
+      "harden",
+      "onboard",
+      "animate",
+      "colorize",
+      "typeset",
+      "layout",
+      "delight",
+      "overdrive",
+      "clarify",
+      "adapt",
+      "optimize",
+      "shape",
+      "init",
+      "document",
+      "extract",
+      "live"
+    ],
+    "21st:21st": [
+      "check"
+    ]
+  },
+  "tools": [
+    {
+      "name": "node",
+      "commands": [
+        "node"
+      ],
+      "need": "required",
+      "for": "this doctor, npx installs, every build"
+    },
+    {
+      "name": "npx",
+      "commands": [
+        "npx"
+      ],
+      "need": "required",
+      "for": "installing skills and components, running Lighthouse"
+    },
+    {
+      "name": "git",
+      "commands": [
+        "git"
+      ],
+      "need": "required",
+      "for": "installing skills from GitHub"
+    },
+    {
+      "name": "python",
+      "commands": [
+        "python3",
+        "python",
+        "py"
+      ],
+      "need": "optional",
+      "for": "the helper scripts some routed skills ship (ui-ux-pro-max, impeccable)"
+    },
+    {
+      "name": "ffmpeg",
+      "commands": [
+        "ffmpeg"
+      ],
+      "need": "optional",
+      "for": "video skills, compressing audio and video"
+    },
+    {
+      "name": "blender",
+      "commands": [
+        "blender"
+      ],
+      "need": "optional",
+      "for": "making and exporting 3D models",
+      "paths": [
+        "C:/Program Files/Blender Foundation",
+        "/Applications/Blender.app",
+        "/usr/share/blender"
+      ]
+    },
+    {
+      "name": "chrome",
+      "commands": [
+        "google-chrome",
+        "chrome",
+        "chromium"
+      ],
+      "need": "optional",
+      "for": "the Claude in Chrome extension, Lighthouse",
+      "paths": [
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+        "/Applications/Google Chrome.app"
+      ],
+      "onPath": false
+    }
+  ]
+}

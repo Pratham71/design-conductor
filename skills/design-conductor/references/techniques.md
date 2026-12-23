@@ -13,6 +13,7 @@ Facts here were checked on 2026-12-11. Browser support and library APIs move qui
 - [Motion and the Motion AI Kit](#motion-and-the-motion-ai-kit)
 - [WebGL and WebGPU: what to use for what](#webgl-and-webgpu-what-to-use-for-what)
 - [3D models: Blender to the browser](#3d-models-blender-to-the-browser)
+- [Intros, sound and showpiece effects](#intros-sound-and-showpiece-effects)
 - [Optimistic UI and perceived speed](#optimistic-ui-and-perceived-speed)
 - [Performance budget](#performance-budget)
 - [Modern CSS worth using](#modern-css-worth-using)
@@ -98,6 +99,16 @@ A translucent box with a blur is not glass. Real glass has thickness, bends what
 Other parallax flavours: pointer parallax (layers follow the cursor; use `gsap.quickTo()` or a Motion spring so it eases), and CSS 3D parallax (`perspective` on the scroller, `translateZ` on layers) which needs no script at all.
 
 Smooth-scroll libraries change how the page feels for everyone, including keyboard and assistive-tech users. Use one only when the design needs it, and never to force a scroll speed.
+
+**Long jumps on scroll-driven scenes**
+
+When a camera or a scene eases toward the scroll position, scrolling by hand feels fine and a jump does not: a nav link, a progress-rail stop or an anchor that crosses many sections makes the camera replay the whole journey, and on one build that took over 8 seconds with smeared frames on the way.
+
+- Treat a jump as a cut, not a flight. For anything further than about two sections, fade the scene out, move the camera to the target, and fade back in, all inside roughly 1.2 seconds.
+- Cap how far the scene may lag behind the scrollbar (about one viewport). Past that, snap. The scrollbar and the picture should never disagree for long.
+- Under `prefers-reduced-motion`, every jump is an instant cut.
+- After the jump, move keyboard focus to the target section's heading, and update the URL hash so the place can be linked and reloaded.
+- Test it: click the furthest stop from the top, then the first stop from the bottom, and time both.
 
 ## GSAP: what to use for what
 
@@ -197,6 +208,78 @@ gltf-transform resize input.glb output.glb --width 1024 --height 1024
 
 **Use it in React**: `npx gltfjsx model.glb --transform --types` turns the model into a typed React Three Fiber component (and compresses it). Load with drei's `useGLTF`, and call `useGLTF.preload(url)` for models needed immediately. In plain three.js use `GLTFLoader`, with the Draco, Meshopt or KTX2 decoders wired up to match the compression used.
 
+## Intros, sound and showpiece effects
+
+These three make a page memorable, and each has a failure the builder never sees: the builder has already dismissed the intro, the agent cannot hear the sound, and the effect was only ever run on a fast machine. All three are opt-in. Ask in intake; do not add them because they would be fun.
+
+### Intro sequence
+
+An intro earns its place when it sets up the concept (the mark that becomes the header logo, the mess that resolves into order). When it is only a logo and a wait, leave it out.
+
+- **Under 3 seconds, and skippable from the first frame.** A visible Skip button that takes focus, plus Escape. A click or a scroll should also end it. The limit is there because on most pages the visitor came to do something, and the intro stands between them and it.
+- **Longer only when the journey is the product.** A story, a showcase or an interactive piece that people open in order to watch can run an intro of up to about 12 seconds, when the user asked for one in intake and all of these hold: it starts from a gate the visitor clicks (which is also the click that lets sound start, so offer "with sound" and "in silence" there), Skip is visible and focused from the first frame, every beat shows something new, and a Replay control exists afterwards. A landing page, a product page or anything with a form keeps the 3-second limit however cinematic it is.
+- **The page is already there underneath.** Render the real page normally and lay the intro over it. Do not hide content until the intro ends: that delays the largest paint, and crawlers and AI readers see an empty page. Mark the page `inert` during the intro and remove the attribute, and the overlay, when it ends.
+- **Once per session.** Store a flag in `sessionStorage` and skip the intro on later loads. Skip it too when the visitor arrives at an anchor or a deep link: they came for something specific.
+- **Never under reduced motion.** With `prefers-reduced-motion: reduce`, show the page at once.
+- **Hand off, do not cut.** The best intros end by moving one element into its place on the page (a shared element, a View Transition). Keep that element above anything still fading out.
+- **Test it as a first-time visitor.** Clear the flag and reload. Then test the skip, a reload (no replay) and reduced motion.
+
+### Sound
+
+Browsers block audio until the visitor interacts with the page, so sound cannot start on load. Treat that as the design rule, not an obstacle.
+
+- **Off until asked.** Silent by default, with a visible toggle (a real button with `aria-pressed` and a label). Remember the choice in `localStorage`.
+- **Generated in code, or licensed.** Short tones from the Web Audio API need no downloads and no licence. If files are used, name the licence in the handoff and load them only after the visitor turns sound on. A film score or a released song is not licensed just because it is easy to find and credited on the page; use a royalty-free or commissioned track in the same mood, or mark the build "private use only".
+- **Short and quiet.** 30 to 150 ms, low gain, with a fade-out so there is no click at the end. Nothing loops and nothing plays on hover or scroll.
+- **Music is the exception, and it is heavy.** A soundtrack only belongs on a page where the journey is the product. Use one track for the whole page, or a few long ones, instead of a file per section; encode at 96 to 128 kbps (AAC or Opus); fetch nothing until sound is on; and crossfade instead of cutting. One build shipped 36 audio files, 18 MB in all, and audio alone was heavier than most whole sites.
+- **Tied to real actions.** A press, a toggle, a success, the one demo moment. Three or four distinct sounds for a whole page is plenty.
+- **Never the only signal.** Every sound doubles something already shown on screen and announced to assistive tech.
+- **The agent cannot hear it.** Check what can be checked (the audio context is running after a click, the mute toggle stops calls, gain values are low), then say plainly that it was not listened to and ask the user to try it once.
+
+A tone that follows those rules, called only from a click or key handler:
+
+```js
+let ctx;
+export function tone(freq = 660, ms = 90, peak = 0.06) {
+  if (isMuted()) return;                       // the stored toggle
+  ctx ??= new AudioContext();
+  if (ctx.state === "suspended") ctx.resume(); // allowed inside a user gesture
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(peak, t);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + ms / 1000);
+}
+```
+
+### Showpiece effects
+
+One per page, placed where the concept peaks (usually the hero or the demo moment). Everything else is supporting motion. Two showpieces compete; none is a choice worth making on purpose.
+
+| Effect | Good for | Cost | Notes |
+|---|---|---|---|
+| Kinetic type | A message that is the design | Lowest | CSS or a text-splitting plugin; keep the real text in the DOM |
+| Dither, halftone, grain field | Print, pixel and tactile looks | Low | 2D canvas or a small shader; cheap enough for phones |
+| Shader gradient or flow | Atmosphere behind content | Medium | One full-screen fragment shader; cap the pixel ratio |
+| Particles | Data, energy, a crowd | Medium to high | Instanced points; set a count budget and lower it on phones |
+| Scroll-pinned sequence | A story told in steps | Low on GPU, high on risk | Pinning that fights the scrollbar annoys; keep it short and escapable |
+| 3D model or scene | A product, an object worth turning | Highest | See the two sections above; always behind a poster |
+
+- **It means something.** The effect shows the concept (messy becoming tidy, signal out of noise). If it could sit on any other site unchanged, it is decoration.
+- **Mount on approach.** Load it with a dynamic `import()` when it is within about 400px of the viewport, not in the first script. On one real build this took the phone Lighthouse score from 49 to 98.
+- **A still fallback is the default state.** A poster, a CSS gradient or the first frame is what the server HTML, reduced motion, weak devices and failed loads all show. The effect replaces it when it is ready.
+- **Pause when unseen.** Stop the loop off-screen and when the tab is hidden.
+- **Stay inside the budget.** Check it on the phone profile with CPU throttling, per "Performance budget" below.
+
+### Delight and success states
+
+- **One unexpected moment.** Something small that responds to what the visitor was already doing, found rather than announced, over in under a second, and never in the way.
+- **Success is a state, not a toast.** After a submit: the message appears in a live region, keyboard focus moves to it, motion and (if on) sound land together, and it says what happens next in plain words.
+
 ## Optimistic UI and perceived speed
 
 Optimistic UI means acting as though the user's action already succeeded: update the screen at once, send the request in the background, and reconcile when the server answers. It is the difference between an interface that feels instant and one that feels like a form.
@@ -235,6 +318,20 @@ Showpiece design has to stay inside these, measured on a mid-range phone, not a 
 | INP - interaction to next paint | 200 ms or less |
 | CLS - cumulative layout shift | 0.1 or less |
 | Animation frame rate | 60 fps; never below 30 on scroll |
+| Weight of the first view (before any scroll or click) | 2 MB or less; 5 MB with a showpiece effect |
+| Weight of one full pass to the bottom | 10 MB or less |
+
+The weight rows are this skill's working limits, not a web standard. A page where the journey is the product (a 3D story, a long scroll film) can go over the full-pass limit, but then the number is printed in the finish checks with the largest files named, and phones get lighter assets.
+
+**Measuring weight.** On a fresh load with the cache off, scroll to the bottom, then run this in the console. It misses the HTML document itself and reports 0 for files served from cache or from another site that does not share timings, so a suspiciously small total means the load was not fresh. The browser keeps only the first 250 entries; for a page that makes more requests than that, read the total from the footer of the Network panel instead.
+
+```js
+const r = performance.getEntriesByType("resource");
+const mb = (n) => (n / 1048576).toFixed(1);
+console.log(mb(r.reduce((s, e) => s + e.transferSize, 0)), "MB,", r.length, "requests");
+console.table([...r].sort((a, b) => b.transferSize - a.transferSize).slice(0, 5)
+  .map((e) => ({ file: e.name.split("/").pop(), MB: mb(e.transferSize) })));
+```
 
 **How to stay inside it**
 
@@ -246,6 +343,8 @@ Showpiece design has to stay inside these, measured on a mid-range phone, not a 
 - Animate only `transform`, `opacity` and (sparingly) `filter`. Add `will-change` just before an animation and remove it after; leaving it on everything wastes memory.
 - Count the expensive things: backdrop blurs, large box-shadows, blend modes, canvases, videos. Each is fine; five on one screen is not.
 - Watch the bundle. One animation library, tree-shaken imports, no whole-library imports for a single effect.
+- Size textures for the device. A phone gets 1k or 2k maps and a desktop gets 4k only where the camera comes close; use KTX2 or WebP instead of PNG, and serve the small set when `navigator.connection?.saveData` is on. One build sent every visitor 26 MB of planet textures.
+- Cap the canvas resolution: `renderer.setPixelRatio(Math.min(devicePixelRatio, 2))`, and lower on phones. Rendering above what the screen can show costs frames and battery for nothing visible.
 - Measure with Lighthouse and the browser's Performance panel with CPU throttling on. Report numbers, not impressions.
 
 ## Modern CSS worth using

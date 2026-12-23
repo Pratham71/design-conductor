@@ -1,0 +1,10 @@
+{
+  "name": "design-conductor",
+  "description": "Front door for frontend design work: intake, concept, live scouting of reference sites, a shortlist to pick from, the build, and finish checks.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Pratham71"
+  },
+  "homepage": "https://github.com/Pratham71/AI_related-stuff",
+  "license": "MIT"
+}

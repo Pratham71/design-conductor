@@ -1,0 +1,16 @@
+{
+  "name": "ai-related-stuff",
+  "description": "The design-conductor skill for Claude Code, as a plugin.",
+  "owner": {
+    "name": "Pratham71"
+  },
+  "plugins": [
+    {
+      "name": "design-conductor",
+      "source": "./",
+      "description": "Front door for frontend design work: intake, concept, live scouting of reference sites, a shortlist to pick from, the build, and finish checks.",
+      "version": "0.2.0",
+      "category": "design"
+    }
+  ]
+}
