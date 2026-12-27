@@ -35,10 +35,14 @@ The skill needs Node.js 22 or newer, git, Chrome, and a browser tool in the sess
 .claude-plugin/                 plugin and marketplace manifests
 commands/                       one thin plugin command per skill command
 skills/design-conductor/
-├── SKILL.md                    the flow, the checkpoints, the skill inventory
+├── SKILL.md                    a short map: the flow, the checkpoints, where everything else is
+├── flow/                       the ten steps in six files, each read when its step begins
 ├── commands/                   29 commands, one file each
-├── scripts/                    doctor, page checks, Lighthouse, dependencies, scores, packaging
+├── scripts/                    run state, section reader, doctor, page checks, Lighthouse, dependencies, scores, packaging
 └── references/
+    ├── memory.md               what is saved where, when, and which source wins
+    ├── commands.md             the full command table
+    ├── skills.md               the skills this one routes to, by group
     ├── sites.md                every reference site: what it is for, how to get things from it
     ├── catalog.md              what is on each site by component name, a find-by-need table, fitting notes
     ├── techniques.md           intros, sound, showpiece effects, glass, scroll, GSAP, WebGL and 3D, performance, trends

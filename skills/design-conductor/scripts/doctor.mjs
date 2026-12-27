@@ -22,7 +22,9 @@ const manifest = JSON.parse(readFileSync(join(root, "scripts", "skills.json"), "
 // ---------- skills named in the inventory ----------
 
 function inventoryNames() {
-  const text = readFileSync(join(root, "SKILL.md"), "utf8");
+  // The inventory lives in references/skills.md; older copies of the skill kept it in SKILL.md.
+  const inventory = join(root, "references", "skills.md");
+  const text = readFileSync(existsSync(inventory) ? inventory : join(root, "SKILL.md"), "utf8");
   const start = text.indexOf("### Skill inventory");
   const end = text.indexOf("**Credit.**", start);
   if (start < 0 || end < 0) return [];

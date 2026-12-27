@@ -10,8 +10,9 @@ Writes down what is being made, without building anything. The brief is what eve
 ## Steps
 
 1. If `.design-conductor/brief.md` exists, show it and ask what to change. Do not start over.
-2. Otherwise run the intake from step 2 of `SKILL.md` in one batch, dropping anything the project or the request already answers.
+2. Otherwise run the intake from `flow/start.md` in one batch, dropping anything the project, the request, the preferences or the profile already answers.
 3. Write the file, show it, and ask whether anything is wrong.
+4. Start the saved run: `node <skill-dir>/scripts/state.mjs init "<what is being made, in a few words>"`. If it refuses because a run is already in progress, ask the user whether this brief continues that run or replaces it.
 
 ## The file
 

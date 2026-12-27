@@ -25,7 +25,7 @@ Breaks the pattern: at least two sections that are not "centred heading plus con
    - Is "Remembered for" something a person would actually say out loud?
    - Does it need anything the project cannot have (a photo shoot, a 3D model, a budget)? Say so.
 6. Say which you would pick and why, and name the safe version for comparison. Then ask.
-7. Save the chosen block to the Concept section of `.design-conductor/brief.md`.
+7. Save the chosen block to the Concept section of `.design-conductor/brief.md`, and record it in the run: `node <skill-dir>/scripts/state.mjs set concept="<its first line>"`, with `add turned-down` for the concepts they passed over and the reason they gave.
 
 For product UI, "Breaks the pattern" becomes "Makes the main task faster": two places where this screen beats a default table-and-cards layout.
 

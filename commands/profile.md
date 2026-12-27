@@ -1,6 +1,6 @@
 ---
 description: "The user's taste profile: what they pick and turn down across projects"
-argument-hint: "[learn]"
+argument-hint: "[learn, tidy, forget]"
 ---
 Use the `design-conductor` skill from this plugin and run its `profile` command.
 

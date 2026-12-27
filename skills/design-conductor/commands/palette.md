@@ -30,7 +30,9 @@ My pick: A, because ...
 
 ## After the pick
 
-Ask before writing. Then add the palette to the project the way the project already holds colours: CSS variables, the Tailwind theme, or a tokens file. Name tokens by role (`--color-surface`), not by look (`--color-light-grey`), so a later change of colour does not make the names lie. Delete the preview file unless the user wants to keep it.
+Save the pick with its values, and what was turned down, to the run: `node <skill-dir>/scripts/state.mjs add picks "Palette: <name> - <anchor> - bg #... text #... accent #..."`.
+
+Ask before writing tokens. Then add the palette to the project the way the project already holds colours: CSS variables, the Tailwind theme, or a tokens file. Name tokens by role (`--color-surface`), not by look (`--color-light-grey`), so a later change of colour does not make the names lie. Delete the preview file unless the user wants to keep it.
 
 ## Limits to respect
 

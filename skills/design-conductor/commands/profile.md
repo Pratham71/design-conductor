@@ -6,13 +6,14 @@ Keeps a record of one person's taste: what they picked, what they turned down, a
 /design-conductor profile              (show it)
 /design-conductor profile learn        (add what this project taught)
 /design-conductor profile forget serif headlines
+/design-conductor profile tidy         (shorten it)
 ```
 
 The file is `~/.design-conductor/profile.md`. It belongs to the user: plain sentences they can read and edit.
 
 ## learn
 
-1. Read the current project's `.design-conductor/brief.md` and `state.md`, and this conversation.
+1. Read the saved run (`node <skill-dir>/scripts/state.mjs show`), the brief and this conversation. The run's `Learned` and `Turned down` lines are the evidence that was written down as it happened; start from them.
 2. Pull out what the user actually decided, with the evidence:
    - **Picked**: components, palettes, mocks, references they chose.
    - **Turned down**: what they rejected, and the reason if they gave one.
@@ -20,6 +21,16 @@ The file is `~/.design-conductor/profile.md`. It belongs to the user: plain sent
    - **Said outright**: preferences stated in their own words.
 3. Look for a pattern across this and earlier entries. One pick is an event; the same choice three times is a preference.
 4. **Show what would be added and ask before writing.** A profile that records a guess as a fact steers every later run wrong.
+
+## tidy
+
+The top three sections are read at the start of every run, so the file is kept short on purpose.
+
+1. Merge lines that say the same thing, keeping the count of projects.
+2. Where a newer line contradicts an older one, keep the newer and drop the older.
+3. Under "By project", keep the last ten. Fold older entries into the patterns they support, then remove them.
+4. Aim for under about 40 lines across "Holds across projects", "Leans" and "Turned down".
+5. Show the before and after and ask before writing.
 
 ## The file
 
@@ -46,6 +57,7 @@ Updated: 2026-12-23
 
 - A "Holds across projects" line is a default: applied without asking, and mentioned once ("square corners, per your profile").
 - A "Leans" line shapes which option is offered first. It is still an option.
+- Only "Holds across projects", "Leans" and "Turned down" are read at the start of a run. "By project" is history, read by this command alone.
 - Neither overrides the brief. A project that needs soft corners gets them, and the profile notes the exception.
 - The user's words in the current conversation always win over the file.
 

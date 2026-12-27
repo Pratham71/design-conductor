@@ -7,7 +7,7 @@
 //   node scripts/lighthouse.mjs <url> --desktop
 //   node scripts/lighthouse.mjs <url> --json
 //
-// Floors, from step 10 of SKILL.md: performance 90 (75 when the whole page is a WebGL or 3D scene),
+// Floors, from flow/finish.md: performance 90 (75 when the whole page is a WebGL or 3D scene),
 // accessibility and best practices 95. Pass --scene to use the lower performance floor.
 
 import { spawn } from "node:child_process";

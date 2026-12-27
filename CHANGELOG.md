@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0 - 2026-12-25
+
+Added
+
+- `scripts/state.mjs`: the run is written to `.design-conductor/state.md` as it happens (step, skills loaded, pages opened, picks, what was turned down, what was borrowed, done, left, what the user corrected, the last finish checks) and read back in one call. Finished runs are archived to `runs/`.
+- `~/.design-conductor/notes.md`: what a run learns about a site or component, kept outside the skill so an update does not erase it.
+- `references/memory.md`: every saved file, what to save when, the life of a run, which source wins when two disagree, size limits, and what never goes in.
+- `scripts/ref.mjs`: reads one section of a reference file instead of the whole file.
+- A `states` finish check, and states for marketing pages in the build step.
+- `profile tidy`.
+
+Changed
+
+- `SKILL.md` is now a map of about 2,200 words (it was about 8,000). The ten steps moved to six files in `flow/`, each read when its step begins; the skill inventory is in `references/skills.md` and the full command table in `references/commands.md`.
+- Skills are loaded more sparingly: a family's members one at a time, the audit family only at step 10, nothing twice.
+- The catalog and the site list are read by section.
+- After the conversation is compacted, the run is reloaded from disk instead of being rebuilt from memory or asked for again.
+- Corrections to the skill's notes on a site go to `notes.md`; `refresh` and `add-site` remain the commands that edit the skill's own files.
+
 ## 0.2.0 - 2026-12-23
 
 Added

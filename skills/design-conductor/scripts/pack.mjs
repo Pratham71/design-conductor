@@ -57,7 +57,10 @@ if (existsSync(out)) {
 const skillText = readFileSync(join(root, "SKILL.md"), "utf8");
 const description = skillText.match(/^description:\s*(.+)$/m)?.[1]?.trim() ?? "";
 const short = "Front door for frontend design work: intake, concept, live scouting of reference sites, a shortlist to pick from, the build, and finish checks.";
-const commandRows = [...skillText.matchAll(/^\| `([a-z-]+)(?: [^`]*)?` \| (.+?) \|$/gm)]
+// The full command table lives in references/commands.md; older copies kept it in SKILL.md.
+const commandsFile = join(root, "references", "commands.md");
+const tableText = existsSync(commandsFile) ? readFileSync(commandsFile, "utf8") : skillText;
+const commandRows = [...tableText.matchAll(/^\| `([a-z-]+)(?: [^`]*)?` \| (.+?) \|$/gm)]
   .map(([, name, what]) => ({ name, what }))
   .filter((c) => existsSync(join(root, "commands", `${c.name}.md`)));
 const missingFiles = readdirSync(join(root, "commands")).map((f) => f.replace(/\.md$/, "")).filter((n) => !commandRows.some((c) => c.name === n));
@@ -90,7 +93,7 @@ writeFileSync(join(out, ".claude-plugin", "marketplace.json"), JSON.stringify({
 }, null, 2) + "\n");
 
 for (const c of commandRows) {
-  const hint = skillText.match(new RegExp("^\\| `" + c.name + " ([^`]+)` \\|", "m"))?.[1];
+  const hint = tableText.match(new RegExp("^\\| `" + c.name + " ([^`]+)` \\|", "m"))?.[1];
   const front = ["---", `description: ${JSON.stringify(c.what)}`];
   if (hint) front.push(`argument-hint: ${JSON.stringify(hint)}`);
   front.push("---", "");
@@ -113,7 +116,7 @@ console.log(`Packed design-conductor ${version} into ${out}`);
 console.log(`  skill:        skills/design-conductor/ (${description.length} character description)`);
 console.log(`  plugin:       .claude-plugin/plugin.json, marketplace.json`);
 console.log(`  commands:     ${commandRows.length} (${commandRows.map((c) => c.name).join(", ")})`);
-if (missingFiles.length) console.log(`  NOT in the SKILL.md table, so no plugin command was made: ${missingFiles.join(", ")}`);
+if (missingFiles.length) console.log(`  NOT in the command table (references/commands.md), so no plugin command was made: ${missingFiles.join(", ")}`);
 if (owner === "OWNER" || repo === "REPO") console.log("  Pass --owner and --repo so the install lines in the README are real.");
 if (keptRootReadme) console.log("  The README at the root was left as it is. Update its install lines by hand, or pass --root-readme.");
 console.log("  TODO.md was left out. Nothing was committed or pushed.");

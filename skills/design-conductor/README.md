@@ -65,7 +65,7 @@ Or just ask for design work in plain words; the skill picks it up. A good first 
 | | `score [url]` | Records the numbers and shows the history |
 | Keep and hand over | `status`, `resume` | Where a saved run stands; pick it back up in a new session |
 | | `record` | Writes `DESIGN.md` and the deliberate choices audits should skip |
-| | `profile [learn]` | Your taste across projects |
+| | `profile [learn, tidy, forget]` | Your taste across projects |
 | | `handoff`, `credits` | The document for the next person; whose work is in the project |
 | | `deploy` | A preview link on your own host account |
 | Look after the skill | `setup`, `doctor` | First-run setup; what is installed and how to get the rest |
@@ -78,20 +78,22 @@ Or just ask for design work in plain words; the skill picks it up. A good first 
 3. `Concept:` one idea for the whole page, what a visitor will remember, and the pages it draws on.
 4. A shortlist of components and references, opened live in the browser, with links. You pick.
 5. The build, in your project's own tokens and fonts.
-6. `Finish checks:` focus, reduced motion, phone layout, page weight, media licences, Lighthouse and more, each with a result.
+6. `Finish checks:` focus, reduced motion, missing states, phone layout, page weight, media licences, Lighthouse and more, each with a result.
 7. An end summary in the same format every time, so runs can be compared.
 
 ## What it leaves behind
 
 | Where | What |
 |---|---|
-| `.design-conductor/` in your project | The brief, the state of the run, your deliberate design choices, and scores per run. Commit it or ignore it; it asks |
+| `.design-conductor/` in your project | The brief, the state of the run (step, skills, pages opened, picks, what you turned down, what was borrowed, what is left), finished runs, your deliberate design choices, and scores per run. Commit it or ignore it; it asks |
 | `DESIGN.md` in your project | The design system as built, written by `record` |
-| `~/.design-conductor/` | Your preferences and taste profile. Plain text you can edit |
+| `~/.design-conductor/` | Your preferences, your taste profile, and notes on sites and components. Plain text you can edit |
+
+The run is written down as it happens, so a long session that gets summarised, or a chat you close, picks up where it stopped (`resume`) without asking you the same questions again. Preferences and the profile are written only after showing you what will be saved. Delete either folder to forget everything in it.
 
 ## What it costs
 
-- **Tokens and time.** A full page with scouting and an audit is a long session. `quick`, or saying "under 30 minutes", shrinks every step instead of skipping the checks.
+- **Tokens and time.** A full page with scouting and an audit is a long session. `quick`, or saying "under 30 minutes", shrinks every step instead of skipping the checks. The skill's main file is a short map; each step's detail is read when that step begins, and the long reference files are read a section at a time.
 - **Site limits.** 21st.dev limits free code copies per day. Some sites (Mobbin, UI Lora, HorizonX, Craftwork, Motion+) need an account, and some of those are paid.
 - **Other skills.** The more of the routed skills you install, the more it has to draw on. The doctor shows what is missing.
 
@@ -105,8 +107,11 @@ Or just ask for design work in plain words; the skill picks it up. A good first 
 ## Files
 
 ```
-SKILL.md              the flow
+SKILL.md              the map: commands, the ten steps, the checkpoints, the rules
+flow/                 one file per stage of the flow, read when that stage begins
 commands/             one file per command
+scripts/state.mjs     saves and reads the run, and reads your preferences and profile
+scripts/ref.mjs       prints one section of a reference file
 scripts/doctor.mjs    skills and tools on this machine
 scripts/check-page.mjs  weight, tap targets, reduced motion, focus, screenshots
 scripts/lighthouse.mjs  Lighthouse on the phone profile
@@ -114,7 +119,7 @@ scripts/deps.mjs      package sizes and licences, and what a component added
 scripts/score.mjs     numbers per run
 scripts/pack.mjs      builds the tree that gets published
 scripts/skills.json   where each routed skill comes from
-references/           sites, component catalog, techniques, findability, credits
+references/           sites, component catalog, skill inventory, techniques, findability, state and memory, commands, credits
 ```
 
 The scripts have no dependencies of their own. `lighthouse.mjs` fetches Lighthouse through `npx` the first time.

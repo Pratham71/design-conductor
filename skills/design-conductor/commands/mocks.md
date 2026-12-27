@@ -32,6 +32,7 @@ My pick: A, because ...
 
 ## After the pick
 
+- Save the pick: `node <skill-dir>/scripts/state.mjs add picks "Mock: <the direction>"`, and `add turned-down` for the others with the reason given.
 - Carry the chosen direction forward exactly. Drifting back to a default while building is the usual failure, so restate the pick as the `Concept:` block when the build starts.
 - A mix is a fair answer ("A's layout with B's type"). Make one more mock of the mix before building, because combinations rarely look the way they sound.
 - Mocks are not the build. Start the real page in the project's own stack and tokens, and delete the `mocks/` folder unless the user wants to keep it.

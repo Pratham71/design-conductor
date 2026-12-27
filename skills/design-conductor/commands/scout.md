@@ -1,6 +1,6 @@
 # scout
 
-Looks, and stops. Opens the reference sites for one or more needs and relays a shortlist to pick from. It writes no project files and builds nothing.
+Looks, and stops. Opens the reference sites for one or more needs and relays a shortlist to pick from. It builds nothing, and writes nothing to the project except lines in a saved run that already exists.
 
 Use it when the user wants options before committing to a build, wants to see what exists for one piece ("a pricing table", "a page transition"), or wants whole-page inspiration for a direction.
 
@@ -13,10 +13,10 @@ Use it when the user wants options before committing to a build, wants to see wh
 ## Steps
 
 1. **Read what is there.** The preferences file, and the project's stack and tokens if there is a project. The stack decides which libraries are usable at all (several are React-only).
-2. **Settle the needs.** If the request names them, use those. If it is a whole page, print the one-line concept first and derive three to six needs from it, as step 4 of `SKILL.md` says. Ask one question only if the request could mean two different things.
-3. **Scout.** Follow "How to scout well" and "Boundaries" in step 4 of `SKILL.md`: start from `references/catalog.md`, open every candidate's own page in this session, draw from at least two libraries per need and three across the relay, and keep to three to five candidates per need.
-4. **Relay.** Use the format in step 5 of `SKILL.md`, leading each group with the one you would pick and why. For "inspiration" requests, relay ideas instead of components: the link, a screenshot where possible, and the specific thing worth borrowing.
-5. **Stop and ask which they want.** End with the `Sites opened:` line (how many pages, which libraries) and one question. Do not pull code or install anything for candidates that were not picked.
+2. **Settle the needs.** If the request names them, use those. If it is a whole page, print the one-line concept first and derive three to six needs from it, as `flow/scout.md` says. Ask one question only if the request could mean two different things.
+3. **Scout.** Follow "Reading the references", "How to scout well" and "Boundaries" in `flow/scout.md`: read the catalog by section with `ref.mjs`, check the saved run's `Turned down` lines so nothing rejected is offered again, open every candidate's own page in this session, draw from at least two libraries per need and three across the relay, and keep to three to five candidates per need.
+4. **Relay.** Use the relay format in `flow/scout.md`, leading each group with the one you would pick and why. For "inspiration" requests, relay ideas instead of components: the link, a screenshot where possible, and the specific thing worth borrowing.
+5. **Stop and ask which they want.** End with the `Sites opened:` line (how many pages, which libraries) and one question. Do not pull code or install anything for candidates that were not picked. When the project has a saved run, add the pages opened, the picks and what was turned down to it (`node <skill-dir>/scripts/state.mjs add sites|picks|turned-down`); without one, write nothing.
 
 ## What it prints
 

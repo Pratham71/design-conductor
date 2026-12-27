@@ -1,5 +1,5 @@
 ---
-description: "Where the saved run stands. Read-only"
+description: "Where the saved run stands, checked against the project. Read-only"
 ---
 Use the `design-conductor` skill from this plugin and run its `status` command.
 

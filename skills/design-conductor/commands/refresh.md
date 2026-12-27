@@ -12,7 +12,7 @@ Re-reads reference sites and updates the skill's own notes about them. Libraries
 
 ## Steps
 
-1. Read `references/sites.md` and `references/catalog.md`. With no site named, pick the five entries that are thinnest or were read longest ago, and say which.
+1. Read the entries for the sites being refreshed (`node <skill-dir>/scripts/ref.mjs sites "<site>"`, and the same for `catalog`), and the notes this machine has saved about them (`node <skill-dir>/scripts/state.mjs notes "<site>"`); a note is a lead on what has changed. With no site named, pick the five entries that are thinnest or were read longest ago, and say which.
 2. For each site, **open it in the browser in this session** and read:
    - What it offers now, by category, with the names or slugs of what is there.
    - How to get things from it: install command, copy, download.

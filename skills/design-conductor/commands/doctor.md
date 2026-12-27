@@ -40,4 +40,4 @@ Do not install anything from this command. Installing changes the user's setup, 
 ## When the report looks wrong
 
 - A skill shows as missing but can be invoked: it comes from a plugin or a location the script does not know. Say so, and add the location to `scripts/doctor.mjs`.
-- A name has "no source recorded": it is in the inventory in `SKILL.md` but not in `scripts/skills.json`. Add it there and to `references/credits.md` in the same change.
+- A name has "no source recorded": it is in the inventory in `references/skills.md` but not in `scripts/skills.json`. Add it there and to `references/credits.md` in the same change.

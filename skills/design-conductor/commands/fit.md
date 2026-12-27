@@ -11,7 +11,7 @@ Takes one borrowed component and makes it belong to the project. A component pas
 
 1. **Read the project's language**: tokens or theme, radius scale, spacing scale, fonts, shadow style, motion values, and `DESIGN.md` or `.design-conductor/choices.md` if they exist. Detect the stack; if the component needs React and the project is not React, stop and say so before installing anything.
 2. **Save a dependency baseline**: `node <skill-dir>/scripts/deps.mjs --save`.
-3. **Bring the component in** the way its source says (registry command, copy, download). Ask before running an install command. Check `references/catalog.md` for fitting notes on this library first.
+3. **Bring the component in** the way its source says (registry command, copy, download). Ask before running an install command. Check the fitting notes on this library first: `node <skill-dir>/scripts/ref.mjs catalog "Fitting notes"` and `node <skill-dir>/scripts/state.mjs notes "<library>"`.
 4. **Strip its own look and give it the project's.** Go through these, in order:
    - Fixed sizes: replace with the layout's own sizing so it fills its cell.
    - Corner radius, borders, shadows: the project's scale, not the library's.
@@ -21,7 +21,7 @@ Takes one borrowed component and makes it belong to the project. A component pas
    - Props that switch off baked-in effects (glow, spotlight, intro animation) when they fight the brand.
 5. **Look at it in place** at desktop and 390px, in light and dark if the project has both. Compare it with its neighbours: same radius, same shadow, same text sizes.
 6. **Check what came along**: `node <skill-dir>/scripts/deps.mjs`. Report packages added, their size and licence. A component that brings a large library for one effect is worth a second thought; say so.
-7. **Record it**: one line for the Borrowed list (name, source link, licence), and a fitting note in `references/catalog.md` when the component taught something (a prop that matters, a size it forces, a place it breaks).
+7. **Record it**: `node <skill-dir>/scripts/state.mjs add borrowed "<name> - <source link> - <licence>"`, and `node <skill-dir>/scripts/state.mjs note "<component>: <lesson>"` when the component taught something (a prop that matters, a size it forces, a place it breaks).
 
 ## What it prints
 

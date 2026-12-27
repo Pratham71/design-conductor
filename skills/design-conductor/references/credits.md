@@ -36,4 +36,4 @@ The component libraries, animation engines and galleries in `sites.md` and `cata
 
 ## Keeping this current
 
-When a skill is added to the inventory in `SKILL.md`, add its maker here in the same change. Read the maker from the lock file, the plugin manifest or the repository, not from memory, and write "not read" where it could not be checked.
+When a skill is added to the inventory in `references/skills.md`, add its maker here in the same change. Read the maker from the lock file, the plugin manifest or the repository, not from memory, and write "not read" where it could not be checked.
