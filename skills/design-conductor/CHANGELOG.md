@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2 - 2026-12-27
+
+Three more fixes in `scripts/state.mjs`, from a review of 0.3.1.
+
+- Saving into a run this machine does not own no longer marks it as owned. Only `init` (a new run) and `adopt` do; `add`, `set`, `done`, `checks` and `step` on such a run save the line and say it is still not this machine's own.
+- The saved run is printed after its `Origin` line, between marks that carry a code made for that one printout, so a line inside the file cannot close the block early. Lines read from the file are flattened and cut the same way as lines being saved.
+- `--file` reads only a plain file of 64 KB or less, inside the project or the system temp folder, and never through a link.
+
 ## 0.3.1 - 2026-12-27
 
 Security fixes in `scripts/state.mjs`, from a review of 0.3.0.

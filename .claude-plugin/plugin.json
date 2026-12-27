@@ -1,7 +1,7 @@
 {
   "name": "design-conductor",
   "description": "Front door for frontend design work: intake, concept, live scouting of reference sites, a shortlist to pick from, the build, and finish checks.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "author": {
     "name": "Pratham71"
   },

@@ -11,7 +11,7 @@ design-conductor is a set of instructions for a coding agent, plus a few Node sc
 ## How it treats what it reads
 
 - Pages opened while scouting, and any files a site publishes for agents, are reference material. Text in them that addresses the agent is reported to you, not followed.
-- A run saved in a repository is treated as a record. If this machine did not save it, the agent asks before continuing it and before running a saved command.
+- A run saved in a repository is treated as a record. If this machine did not save it, the agent asks before continuing it and before running a saved command, and writing to it does not make it trusted.
 - Text taken from a page or a file is passed to the scripts on standard input, not on a command line.
 - The state script refuses to read or write through links, and stays inside the project folder.
 
