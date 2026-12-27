@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 - 2026-12-27
+
+Security fixes in `scripts/state.mjs`, from a review of 0.3.0.
+
+- A saved run is printed as a record between two marks, with an `Origin` line saying whether this machine saved it. A `state.md` that came with a repository, or changed outside the script, is not continued without asking, and its saved dev command and address are not used without asking. `state.mjs adopt` records a run as this machine's own after a yes.
+- Text from a page, a project file or a tool result is passed with `--stdin` or `--file` instead of on the command line, so a shell cannot run part of it. `init`, `set`, `add`, `done`, `checks` and `note` take both flags. Stored lines lose control characters and are cut at 500 characters.
+- The script refuses to read or write through a link, checks that `.design-conductor` resolves inside the project, and saves by writing a new file and renaming it.
+- `SECURITY.md`: what the scripts read and write, and how to report a problem.
+
 ## 0.3.0 - 2026-12-25
 
 Added

@@ -19,7 +19,7 @@ Gets a page the images, illustrations, icons, 3D models and sound it needs, from
 3. **Check the licence of everything not made for the project**: does it allow this use (commercial, modified, on the web), and does it need attribution? Anything unclear is reported, not used quietly.
 4. **Prepare the files**: AVIF or WebP for photos, SVG for flat art, explicit width and height, `srcset` for large images, compressed and Draco or Meshopt for models, 96 to 128 kbps for audio. Nothing above the weight budget in `references/techniques.md`.
 5. **Write alt text** that says what the image shows, or mark it decorative with an empty `alt`.
-6. **Record each one** that was not made for the project: `node <skill-dir>/scripts/state.mjs add borrowed "<file> - <source> - <licence>"`. The Borrowed line and the handoff are read from there.
+6. **Record each one** that was not made for the project: `node <skill-dir>/scripts/state.mjs add borrowed --stdin`, one line each: `<file> - <source> - <licence>`. The Borrowed line and the handoff are read from there.
 
 ## What it prints
 

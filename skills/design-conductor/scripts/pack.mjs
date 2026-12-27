@@ -13,7 +13,7 @@
 //   .claude-plugin/marketplace.json   so the repository can be added as a marketplace
 //   commands/<name>.md                one thin command per skill command: /design-conductor:<name>
 //   skills/design-conductor/          the skill itself, without TODO.md
-//   README.md (only if there is none yet), LICENSE, CHANGELOG.md
+//   README.md (only if there is none yet), LICENSE, CHANGELOG.md, SECURITY.md
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -44,7 +44,7 @@ if (!version && existsSync(join(root, "CHANGELOG.md"))) {
 version ??= "0.1.0";
 
 // Refuse to write over anything that is not an earlier pack or a git checkout of one.
-const ours = new Set([".claude-plugin", "commands", "skills", "README.md", "LICENSE", "CHANGELOG.md", ".git", ".gitignore"]);
+const ours = new Set([".claude-plugin", "commands", "skills", "README.md", "LICENSE", "CHANGELOG.md", "SECURITY.md", ".git", ".gitignore", ".github", "tests", "evals", "CONTRIBUTING.md"]);
 if (existsSync(out)) {
   const strangers = readdirSync(out).filter((name) => !ours.has(name));
   if (strangers.length) {
@@ -103,7 +103,7 @@ for (const c of commandRows) {
     `What the user typed after the command: $ARGUMENTS\n`);
 }
 
-for (const file of ["LICENSE", "CHANGELOG.md"]) {
+for (const file of ["LICENSE", "CHANGELOG.md", "SECURITY.md"]) {
   if (existsSync(join(root, file))) cpSync(join(root, file), join(out, file));
 }
 // The skill keeps its own README. A README already at the repository root is left alone,

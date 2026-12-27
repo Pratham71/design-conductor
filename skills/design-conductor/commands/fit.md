@@ -21,7 +21,7 @@ Takes one borrowed component and makes it belong to the project. A component pas
    - Props that switch off baked-in effects (glow, spotlight, intro animation) when they fight the brand.
 5. **Look at it in place** at desktop and 390px, in light and dark if the project has both. Compare it with its neighbours: same radius, same shadow, same text sizes.
 6. **Check what came along**: `node <skill-dir>/scripts/deps.mjs`. Report packages added, their size and licence. A component that brings a large library for one effect is worth a second thought; say so.
-7. **Record it**: `node <skill-dir>/scripts/state.mjs add borrowed "<name> - <source link> - <licence>"`, and `node <skill-dir>/scripts/state.mjs note "<component>: <lesson>"` when the component taught something (a prop that matters, a size it forces, a place it breaks).
+7. **Record it**: `node <skill-dir>/scripts/state.mjs add borrowed --stdin` with `<name> - <source link> - <licence>`, and `node <skill-dir>/scripts/state.mjs note --stdin` with `<component>: <lesson>` when the component taught something (a prop that matters, a size it forces, a place it breaks).
 
 ## What it prints
 

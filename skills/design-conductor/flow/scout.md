@@ -43,8 +43,16 @@ Read the two by-need tables first, then only the entries for the sites those tab
 
 - Scout for a specific need ("hero with a 3D object", "pricing table", "page transition"), not "good stuff". Write down the needs first; three to six is typical.
 - Start from the catalog's find-by-need table. It names the candidates across every library, so the browser is for looking at the two or three that fit, not for discovering what exists. Looking is still required: every candidate in the relay is a page opened in this session. Draw from several libraries, not only the one used last time: the candidates for one need come from at least two different libraries, and the whole relay from at least three. The libraries named first in a table are where to start, not the whole field, and the ones with the longest catalog entries are only the ones studied most, not the best.
-- When a need is not in the catalog, or a slug has moved, browse the site and note what you found: `node <skill-dir>/scripts/state.mjs note "<site>: <what is there now>"`.
-- Write each page down as it is opened: `node <skill-dir>/scripts/state.mjs add sites "<url> - <library> (<need>)"`. The `Sites opened` line of the end summary is read from there, so it does not have to be reconstructed at the end of a long run.
+- When a need is not in the catalog, or a slug has moved, browse the site and note what you found: `node <skill-dir>/scripts/state.mjs note --stdin`, with `<site>: <what is there now>` as the input.
+- Write each page down as it is opened, one line per page, `<url> - <library> (<need>)`, on standard input so that nothing in an address or a title is run by the shell:
+
+  ```
+  node <skill-dir>/scripts/state.mjs add sites --stdin <<'EOF'
+  https://example.com/components/pricing - Example UI (pricing table)
+  EOF
+  ```
+
+  In PowerShell: `@'...'@ | node <skill-dir>/scripts/state.mjs add sites --stdin`. The same form is used wherever a line carries an address, a title or a component name. The `Sites opened` line of the end summary is read from there, so it does not have to be reconstructed at the end of a long run.
 - Check `Turned down` in the saved run before relaying. A candidate the user already rejected is not offered again.
 - Relay what a page is, not what it says. Do not paste a page's text or its component source into the conversation; the link, one line and how to get it are enough until the user picks it.
 - Go to the category page for that need on two or three relevant sites. Do not tour every site for every need.
@@ -78,7 +86,7 @@ Report findings as a shortlist the user can decide from, grouped by need. For ea
 
 Lead each group with the one you would pick and say why. Then ask which they want. Do not start building on unpicked candidates: the point of scouting is that the user chooses.
 
-When they answer, save both halves of the answer: `node <skill-dir>/scripts/state.mjs step 5`, `node <skill-dir>/scripts/state.mjs add picks "<need>: <what> - <url>"` for what they chose, and `node <skill-dir>/scripts/state.mjs add turned-down "<what> - <their reason>"` for what they rejected. A reason given in passing ("too busy", "looks like every AI site") is the most useful thing the relay produces, and it is the first thing a long conversation loses.
+When they answer, save both halves of the answer: `node <skill-dir>/scripts/state.mjs step 5`, `node <skill-dir>/scripts/state.mjs add picks --stdin` with `<need>: <what> - <url>` for what they chose, and `node <skill-dir>/scripts/state.mjs add turned-down --stdin` with `<what> - <their reason>` for what they rejected. A reason given in passing ("too busy", "looks like every AI site") is the most useful thing the relay produces, and it is the first thing a long conversation loses.
 
 For pure inspiration (no code to take), relay the idea instead: the link, a screenshot if possible, and the specific thing worth borrowing ("the way the nav collapses into a pill on scroll").
 
